@@ -1,0 +1,14 @@
+/* One viewport-bound image. No fixed background attachment or ancestor blur:
+   Safari can composite it without creating oversized scrolling layers. */
+html{background:#061725}
+body,body.dark{background-color:#061725;background-image:linear-gradient(#edf5fcb8,#edf5fcb8),url('assets/royal-container-background.png');background-size:cover;background-position:center center;background-repeat:no-repeat;background-attachment:scroll}
+body.dark{background-image:linear-gradient(#04132540,#04132570),url('assets/royal-container-background.png')}
+#app .liquid-workspace{--liquid-frame:#f4f9ff9c}
+.dark #app .liquid-workspace{--liquid-frame:#06182785}
+#app .liquid-workspace .main{background:var(--liquid-frame)}
+#app .liquid-workspace .main:before{content:none}
+/* The globe remains interactive, with the same scene behind its glass controls. */
+#app .liquid-workspace.atlas-workspace .atlas-stage{background:transparent}
+@media(max-width:1199px){body,body.dark{background-position:62% center}}
+@media(max-width:767px){body,body.dark{background-position:72% center}#app .liquid-workspace .main{background:var(--liquid-frame)}}
+@media(prefers-contrast:more){#app .liquid-workspace{--liquid-frame:#f4f9ffed}.dark #app .liquid-workspace{--liquid-frame:#061827ed}}

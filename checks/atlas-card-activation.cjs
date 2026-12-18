@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const code=fs.readFileSync('dist/shipment-globe.js','utf8');
+const fn=code.slice(code.indexOf('function atlasActivateCard(id)'));
+let selected=[],opened=[];const scope={atlasSelected:'A',atlasRecords:()=>[{id:'A'},{id:'B'}],openShipment:id=>opened.push(id)};
+scope.atlasSelect=id=>{scope.atlasSelected=id;selected.push(id)};vm.createContext(scope);vm.runInContext(fn,scope);
+scope.atlasActivateCard('B');assert.deepEqual(selected,['B']);assert.equal(opened.length,0);
+scope.atlasActivateCard('B');assert.deepEqual(opened,['B']);assert.equal(selected.length,1);
+scope.atlasActivateCard('missing');assert.equal(opened.length,1);
+assert(code.includes('atlasActivateCard(b.dataset.atlasSelect)'));
+console.log('Atlas card checks passed: first activation selects, next activation opens, unavailable routes ignored.');

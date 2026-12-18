@@ -55,7 +55,10 @@ workspaceModalMedia.addEventListener('change',()=>{if(workspaceModalMedia.matche
 workspacePhoneMedia.addEventListener('change',()=>{mobileConversationOpen=false;enhanceResponsiveContent()});
 // visualViewport follows the on-screen keyboard without resizing/recreating the globe.
 let viewportFrame=0;
-function updateDeviceViewport(){cancelAnimationFrame(viewportFrame);viewportFrame=requestAnimationFrame(()=>{const vv=window.visualViewport;document.documentElement.style.setProperty('--viewport-height',`${vv?.height||innerHeight}px`);document.documentElement.style.setProperty('--viewport-top',`${vv?.offsetTop||0}px`)})}
+function updateDeviceViewport(){cancelAnimationFrame(viewportFrame);viewportFrame=requestAnimationFrame(()=>{const vv=window.visualViewport;document.documentElement.style.setProperty('--viewport-height',`${Math.floor(vv?.height||innerHeight)}px`);document.documentElement.style.setProperty('--viewport-top',`${vv?.offsetTop||0}px`);document.body.classList.toggle('workspace-keyboard-open',!!vv&&vv.scale<1.05&&vv.height<innerHeight*.8&&document.activeElement?.matches('input,textarea,[contenteditable=true]'))})}
+document.addEventListener('focusin',updateDeviceViewport);
+document.addEventListener('focusout',updateDeviceViewport);
+window.addEventListener('orientationchange',updateDeviceViewport);
 window.visualViewport?.addEventListener('resize',updateDeviceViewport);
 window.visualViewport?.addEventListener('scroll',updateDeviceViewport);
 window.addEventListener('resize',()=>{updateDeviceViewport();syncResponsiveWorkspace()});

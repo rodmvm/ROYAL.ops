@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200" fill="none">
+ <defs>
+  <linearGradient id="r" x1="300" y1="1000" x2="1500" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#1D70B7" stop-opacity=".03"/><stop offset=".45" stop-color="#1D70B7" stop-opacity=".42"/><stop offset=".7" stop-color="#71B4DB" stop-opacity=".64"/><stop offset="1" stop-color="#E5F6FF" stop-opacity=".12"/></linearGradient>
+  <radialGradient id="b"><stop stop-color="#1D70B7" stop-opacity=".43"/><stop offset="1" stop-color="#1D70B7" stop-opacity="0"/></radialGradient>
+  <radialGradient id="l"><stop stop-color="#8BC53F" stop-opacity=".22"/><stop offset="1" stop-color="#8BC53F" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="1460" cy="180" rx="720" ry="580" fill="url(#b)"/>
+ <ellipse cx="260" cy="970" rx="600" ry="500" fill="url(#b)"/>
+ <ellipse cx="1130" cy="800" rx="450" ry="420" fill="url(#l)"/>
+ <path d="M-240 950C180 1300 720 810 920 405S1510-70 2000 180" stroke="url(#r)" stroke-width="170"/>
+ <path d="M-220 970C180 1320 760 790 954 382S1520-110 2020 148" stroke="#B9E7FA" stroke-opacity=".3" stroke-width="2"/>
+ <path d="M-220 1060C250 1400 870 840 1090 460S1620 40 1980 330" stroke="#1D70B7" stroke-opacity=".11" stroke-width="44"/>
+</svg>

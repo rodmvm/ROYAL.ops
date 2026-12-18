@@ -63,3 +63,6 @@
 
 /* ROYAL Sharp keeps the greeting accent aligned with the shared icon family. */
 .greeting-spark .icon{width:24px;height:24px;vertical-align:baseline}
+#app .deadline-row[data-deadline-row]{cursor:pointer}
+#app .deadline-row[data-deadline-row]:hover{border-color:var(--blue)}
+#app .deadline-row[data-deadline-row]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}

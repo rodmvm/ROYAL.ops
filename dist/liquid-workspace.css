@@ -1,0 +1,147 @@
+/* Video reference: a framed frosted workspace, floating rail, glass bento cards
+   and pill controls. Royal colours and the operational information hierarchy own
+   the adaptation. Blur stays on bounded surfaces, never on layout ancestors. */
+body{background:#e2ecf3 url('assets/liquid-workspace.svg') center top/cover fixed no-repeat}
+body.dark{background:#061725 url('assets/liquid-workspace.svg') center top/cover fixed no-repeat}
+#app .liquid-workspace{
+ --liquid-surface:linear-gradient(135deg,#ffffffc7,#ffffff68);
+ --liquid-edge:#ffffffb5;
+ --liquid-shadow:inset 0 1px 0 #fff9,inset 1px 0 0 #fff4,0 8px 30px #234d6b0a;
+ --liquid-frame:#f4f9ff45;
+ --panel:#f6fbffcb;--solid:#f7fbfff0;--line:#597d9d24;--muted:#526d86;
+ --shadow:0 8px 30px #234d6b0a;
+ background:transparent;
+}
+.dark #app .liquid-workspace{
+ --liquid-surface:linear-gradient(135deg,#29495b9c,#122d418f);
+ --liquid-edge:#c1e3ff26;
+ --liquid-shadow:inset 0 1px 0 #c1e3ff21,inset 1px 0 0 #c1e3ff0c,0 8px 30px #00000012;
+ --liquid-frame:#08203370;
+ --panel:#153248c9;--solid:#122b3ff2;--line:#b5d8f125;--muted:#adc1d2;
+ --shadow:0 8px 30px #00000012;
+}
+#app .liquid-workspace .main{
+ position:relative;isolation:isolate;margin:18px 18px 18px 0;
+ min-height:calc(100dvh - 36px);min-width:0;
+ border:1px solid var(--liquid-edge);border-radius:28px;
+ background:var(--liquid-frame);box-shadow:var(--liquid-shadow);
+}
+#app .liquid-workspace .main:before{content:none}
+#app .liquid-workspace .topbar{height:76px;background:transparent;border:0;padding-inline:28px}
+#app .liquid-workspace .content{padding:8px 28px 28px;max-width:1700px}
+#app .liquid-workspace .pagehead,#app .liquid-workspace .studio-heading{margin-top:8px;margin-bottom:24px;gap:20px}
+#app .liquid-workspace .pagehead h1,#app .liquid-workspace .studio-heading h1{font-size:23px;letter-spacing:-.7px}
+#app .liquid-workspace .pagehead p,#app .liquid-workspace .page-context{font-size:12px;line-height:1.7}
+#app .liquid-workspace .sidebar{
+ top:18px;bottom:18px;border:1px solid var(--liquid-edge);
+ background:var(--liquid-surface);box-shadow:var(--liquid-shadow);
+ backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%);
+ border-radius:28px;--glass-radius:28px;
+}
+#app .liquid-workspace .nav button,#app .liquid-workspace .rail-settings{border:1px solid transparent;border-radius:16px}
+#app .liquid-workspace .nav button.active{border-color:var(--liquid-edge);background:linear-gradient(135deg,#ffffffd9,#d7eaf8ae);box-shadow:inset 0 1px 0 #fffc,0 4px 12px #234d6b09;color:#165f9d}
+.dark #app .liquid-workspace .nav button.active{background:linear-gradient(135deg,#487c9a8c,#2049619c);box-shadow:inset 0 1px 0 #c1e3ff29,0 4px 12px #0001;color:#d0eaff}
+#app .liquid-workspace .rail-toggle{margin-bottom:18px}
+#app .liquid-workspace .rail-profile .avatar{box-shadow:inset 0 1px 0 #fff7}
+#app .liquid-workspace :is(.command-search,.topbar .iconbtn,.copilot-top){background:var(--liquid-surface);border:1px solid var(--liquid-edge);box-shadow:var(--liquid-shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#app .liquid-workspace .command-search{min-height:40px;width:clamp(200px,28vw,390px);max-width:390px!important;border-radius:999px}
+#app .liquid-workspace .copilot-top{border-radius:999px}
+#app .liquid-workspace .breadcrumb strong{font-size:11px;font-weight:650;color:var(--muted)}
+#app .liquid-workspace :is(.panel,.bento-card,.mini-kpi,.tower-card){
+ border:1px solid var(--liquid-edge);border-radius:22px;
+ background:var(--liquid-surface);box-shadow:var(--liquid-shadow);
+ backdrop-filter:blur(20px) saturate(130%);-webkit-backdrop-filter:blur(20px) saturate(130%);
+ isolation:isolate;clip-path:inset(0 round 22px);
+}
+/* The freight illustration remains a high-contrast anchor in the glass grid. */
+#app .liquid-workspace .pulse-card{background:linear-gradient(120deg,#052442f2,#1d70b7c7);color:#fff;border-color:#9acbe849}
+#app .liquid-workspace .pulse-card .mode-bars{background:#06223d35}
+#app .liquid-workspace .mini-kpi{min-height:116px;padding:20px;align-items:flex-start}
+#app .liquid-workspace .mini-kpi strong{font-size:30px;letter-spacing:-1.2px}
+#app .liquid-workspace .kpi-icon{border:1px solid var(--liquid-edge);border-radius:12px;box-shadow:inset 0 1px 0 #ffffff52}
+#app .liquid-workspace .studio-kpis{gap:14px;margin-bottom:18px}
+#app .liquid-workspace .tower-analytics{gap:18px;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);margin-bottom:18px}
+#app .liquid-workspace .bento-grid{gap:18px}
+#app .liquid-workspace .tower-card>header{padding-top:22px}
+#app .liquid-workspace .tower-trend-total>strong{font-size:38px}
+#app .liquid-workspace .tower-line-chart{max-height:190px}
+#app .liquid-workspace .tower-stage-strip{background:#ffffff0a}
+#app .liquid-workspace .tower-range{border-radius:999px;background:#1d70b70b;padding:4px}
+#app .liquid-workspace .tower-range button{border-radius:999px;min-width:36px}
+#app .liquid-workspace .tower-range button[aria-pressed=true]{background:var(--solid);box-shadow:0 2px 8px #0016320a}
+#app .liquid-workspace :is(.btn,.atlas-view-switch){border-radius:999px;box-shadow:inset 0 1px 0 #ffffff32,0 3px 12px #00163205}
+#app .liquid-workspace .btn:not(.primary){background:color-mix(in srgb,var(--solid) 64%,transparent);border-color:var(--liquid-edge)}
+#app .liquid-workspace .btn.primary{background:linear-gradient(135deg,#9ed44e,#8bc53f);color:#10220a;border-color:#ade268;box-shadow:inset 0 1px 0 #ffffff80,0 4px 14px #669b2529}
+#app .liquid-workspace :is(.atlas-view-switch button,.atlas-hand-control,.atlas-hand-control button){border-radius:999px}
+#app .liquid-workspace .tabs{padding:6px;gap:4px;border:1px solid var(--liquid-edge);border-radius:999px;background:color-mix(in srgb,var(--panel) 65%,transparent);width:max-content;max-width:100%;margin:14px}
+#app .liquid-workspace .content>.tabs{margin:0 0 20px}
+#app .liquid-workspace .tabs button{border:0;padding:9px 15px;border-radius:999px;white-space:nowrap}
+#app .liquid-workspace .tabs .local-tab-indicator{top:5px;bottom:5px;height:auto;border-radius:999px;background:var(--solid);box-shadow:0 2px 8px #0016320b}
+#app .liquid-workspace .tabs button.active{background:transparent;color:var(--blue)}
+#app .liquid-workspace .channel-tabs{border-color:var(--channel-edge);background:color-mix(in srgb,var(--channel-surface) 80%,transparent)}
+#app .liquid-workspace .channel-tabs .local-tab-indicator{background:var(--channel-strong)}
+#app .liquid-workspace .channel-tabs button.active{color:var(--channel-on-strong)}
+#app .liquid-workspace .panel .toolbar{border-bottom-color:var(--line)}
+#app .liquid-workspace :is(th,.table-toolbar){background:color-mix(in srgb,var(--panel) 70%,transparent)}
+#app .liquid-workspace tbody tr:hover{background:color-mix(in srgb,var(--bluebg) 75%,transparent)}
+#app .liquid-workspace .deadline-row{padding:21px 20px;transition:border-color 160ms,background-color 160ms}
+#app .liquid-workspace .deadline-row:hover{border-color:var(--blue)}
+#app .liquid-workspace .callout{border:1px solid var(--liquid-edge);background:color-mix(in srgb,var(--bluebg) 75%,transparent);border-radius:18px}
+#app .liquid-workspace :is(input:not([type=checkbox]),textarea,select){border-radius:12px}
+#app .liquid-workspace .command-search input{background:transparent}
+#app .liquid-workspace .copilot-panel{border:1px solid var(--liquid-edge);background:var(--liquid-surface);box-shadow:var(--liquid-shadow);backdrop-filter:blur(28px) saturate(135%);-webkit-backdrop-filter:blur(28px) saturate(135%);border-radius:26px;--glass-radius:26px}
+#app .liquid-workspace :is(.copilot-header,.copilot-composer){background:transparent;border-color:var(--line)}
+#app .liquid-workspace .ai-prompts button{background:color-mix(in srgb,var(--solid) 70%,transparent);border-color:var(--liquid-edge);border-radius:16px}
+#app .liquid-workspace .copilot-composer form{background:var(--solid);border-color:var(--liquid-edge);border-radius:20px;box-shadow:var(--shadow)}
+#app .liquid-workspace .footnote{opacity:.8;padding-top:22px}
+/* Keep the open globe in its own canvas layer beneath bounded glass instruments. */
+#app .liquid-workspace.atlas-workspace{--atlas-glass:#f3faffc2;--atlas-glass-strong:#f7fbffe6;--atlas-glass-edge:#ffffffb0}
+.dark #app .liquid-workspace.atlas-workspace{--atlas-glass:#17364bc4;--atlas-glass-strong:#142f44ed;--atlas-glass-edge:#c1e3ff2b}
+#app .liquid-workspace.atlas-workspace .main{overflow:hidden}
+#app .liquid-workspace.atlas-workspace .content{height:calc(100dvh - 112px);min-height:580px}
+#app .liquid-workspace.atlas-workspace .atlas-stage{border-radius:28px}
+#app .liquid-workspace.atlas-workspace .atlas-toolbar{box-shadow:var(--liquid-shadow);border-radius:20px;--glass-radius:20px}
+#app .liquid-workspace.atlas-workspace :is(.atlas-list,.atlas-detail){box-shadow:var(--liquid-shadow)}
+/* Dialogs use the same material with a stronger base for form legibility. */
+#overlay :is(.modal,.drawer){background:var(--solid);border:1px solid var(--line);box-shadow:0 24px 90px #00163233}
+#overlay .modal{border-radius:26px;overflow:hidden}
+#overlay :is(.modalhead,.drawer-title){border-bottom-color:var(--line)}
+#overlay .btn{border-radius:999px}
+@media(min-width:1440px){#app .liquid-workspace.with-copilot .main{margin-right:8px}#app .liquid-workspace .copilot-slot{height:calc(100dvh - 36px);top:18px}}
+@media(max-width:1199px){
+ #app .liquid-workspace .main{margin:12px 12px 12px 0;border-radius:24px;min-height:calc(100dvh - 24px)}
+ #app .liquid-workspace .topbar{padding-inline:22px}
+ #app .liquid-workspace .content{padding:8px 22px 26px}
+ #app .liquid-workspace .mini-kpi{padding:16px;min-height:110px}
+ #app .liquid-workspace .mini-kpi strong{font-size:27px}
+ #app .liquid-workspace .tower-analytics{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+ #app .liquid-workspace.atlas-workspace .content{height:auto;min-height:calc(100dvh - 100px)}
+}
+@media(max-width:767px){
+ body,body.dark{background-size:auto 100dvh;background-attachment:scroll}
+ #app .liquid-workspace .main{margin:0;border:0;border-radius:0;min-height:100dvh;background:var(--liquid-frame)}
+ #app .liquid-workspace .topbar{padding-inline:16px;height:76px}
+ #app .liquid-workspace .content{padding:8px 16px 112px}
+ #app .liquid-workspace .sidebar{top:auto;bottom:max(12px,env(safe-area-inset-bottom));border-radius:25px;--glass-radius:25px}
+ #app .liquid-workspace .pagehead,#app .liquid-workspace .studio-heading{gap:16px;margin-bottom:20px}
+ #app .liquid-workspace .pagehead h1,#app .liquid-workspace .studio-heading h1{font-size:22px}
+ #app .liquid-workspace .studio-kpis{gap:10px}
+ #app .liquid-workspace .mini-kpi{padding:15px 12px;min-height:126px;gap:10px}
+ #app .liquid-workspace .mini-kpi strong{font-size:26px}
+ #app .liquid-workspace .tower-analytics{grid-template-columns:1fr;gap:14px}
+ #app .liquid-workspace .bento-grid{gap:14px}
+ #app .liquid-workspace :is(.btn,.tabs button){min-height:44px}
+ #app .liquid-workspace .tabs{width:auto;max-width:100%;overflow:auto;flex-wrap:nowrap;margin:12px}
+ #app .liquid-workspace .content>.tabs{margin:0 0 16px}
+ #app .liquid-workspace .command-search{width:100%;min-width:0}
+ #app .liquid-workspace .deadline-row{padding:18px 16px}
+ #app .liquid-workspace.atlas-workspace .main{overflow:visible}
+ #app .liquid-workspace.atlas-workspace .atlas-stage{border-radius:0}
+ #app .liquid-workspace .copilot-panel{background:var(--solid)}
+ #overlay .modal{border-radius:22px 22px 0 0}
+}
+@media(prefers-reduced-transparency:reduce){
+ #app .liquid-workspace{--liquid-surface:var(--solid);--liquid-frame:var(--bg)}
+ #app .liquid-workspace :is(.panel,.bento-card,.mini-kpi,.tower-card,.sidebar,.copilot-panel,.command-search,.topbar .iconbtn){backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@supports not (backdrop-filter:blur(1px)){#app .liquid-workspace{--liquid-surface:var(--solid)}}

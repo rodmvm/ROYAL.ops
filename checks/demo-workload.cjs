@@ -1,0 +1,33 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const G=require('../dist/globe-math.js');
+const context=vm.createContext({structuredClone,RoyalGlobeMath:G,matchMedia:()=>({matches:true}),document:{addEventListener(){}},filteredShips:()=>[]});
+vm.runInContext(fs.readFileSync(require.resolve('../dist/demo-workload.js'),'utf8'),context);
+vm.runInContext(fs.readFileSync(require.resolve('../dist/shipment-globe.js'),'utf8'),context);
+const pack=JSON.parse(vm.runInContext('JSON.stringify(presentationShipments)',context));
+assert.equal(pack.length,20);assert.equal(new Set(pack.map(s=>s.id)).size,20);
+for(const s of pack){
+ for(const key of ['id','customer','mode','origin','destination','container','carrier','owner','initials','eta','updated','cargo','shipper','consignee','address','reference','pieces','etd','freightTerms','packageType'])assert.ok(typeof s[key]==='string'&&s[key].length,key);
+ assert.ok(s.units>0&&s.weight>0);assert.ok(Date.parse(s.etd)<=Date.parse(s.eta));
+ assert.notEqual(s.status,'delivered');
+}
+assert.equal(vm.runInContext('presentationShipments.filter(s=>atlasRoute(s)).length',context),20);
+const previous={version:1,lang:'es',theme:'dark',shipments:[{id:'RDS-26-02554',status:'transit',note:'Keep this edit'}],docs:[{id:'USER-DOC'}],deadlines:[{id:'lfd-1',resolved:true}],threads:[{id:1,messages:[{text:'Keep this message'}]}]};
+context.existing=structuredClone(previous);
+vm.runInContext('applyPresentationWorkload(existing)',context);
+const migrated=JSON.parse(vm.runInContext('JSON.stringify(existing)',context));
+assert.equal(migrated.shipments.length,21);assert.deepEqual(migrated.shipments[0],previous.shipments[0]);
+for(const k of ['lang','theme','docs','deadlines','threads'])assert.deepEqual(migrated[k],previous[k]);
+vm.runInContext('applyPresentationWorkload(existing)',context);assert.equal(vm.runInContext('existing.shipments.length',context),21);
+context.collision={shipments:[{id:pack[0].id,customer:'My saved edit'}]};vm.runInContext('applyPresentationWorkload(collision)',context);
+assert.equal(context.collision.shipments.length,20);assert.equal(context.collision.shipments[0].customer,'My saved edit');
+const app=fs.readFileSync(require.resolve('../dist/app.js'),'utf8');
+const freshContext=vm.createContext({structuredClone,localStorage:{getItem(){return null},setItem(){}}});
+vm.runInContext(fs.readFileSync(require.resolve('../dist/demo-workload.js'),'utf8'),freshContext);
+vm.runInContext(fs.readFileSync(require.resolve('../dist/whatsapp-demo.js'),'utf8'),freshContext);
+vm.runInContext(app.slice(0,app.indexOf("let view='overview'")),freshContext);
+assert.equal(vm.runInContext('state.shipments.length',freshContext),29);
+assert.equal(vm.runInContext("state.shipments.filter(s=>s.status!=='delivered').length",freshContext),28);
+assert.equal(vm.runInContext("state.shipments.find(s=>s.id==='RDS-26-03108').etd",freshContext),'2026-10-03');
+console.log('Presentation workload checks passed: 20 complete mapped samples, additive/idempotent migration, saved edits and ID collisions preserved, 29 total/28 active on fresh startup.');

@@ -22,7 +22,7 @@ async function navigateWorkspace(destination){
   const keyboard=document.activeElement?.matches('[data-nav]')&&document.activeElement.matches(':focus-visible');
   if(content){const opacity=getComputedStyle(content).opacity;content.inert=true;content.setAttribute('aria-busy','true');content.dataset.motionPhase='exiting';await fadeWorkspace(content,opacity,0,80);}
   if(revision!==navigationRevision)return false;
-  view=destination;render({navigation:true});window.scrollTo({top:0,behavior:'instant'});
+  view=destination;render({navigation:true});document.querySelector('.studio .content')?.scrollTo({top:0,left:0,behavior:'instant'});
   const next=document.querySelector('.studio .content');next.inert=false;next.removeAttribute('aria-busy');next.dataset.motionPhase='entering';
   await fadeWorkspace(next,0,1,160);
   if(revision!==navigationRevision)return false;

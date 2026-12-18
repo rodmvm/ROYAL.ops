@@ -1,0 +1,83 @@
+/* The document is a fixed application host. Views own their scrolling; the
+   canvas owns gestures. Use visualViewport dimensions when the keyboard opens. */
+html{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;width:100%;height:100%;min-height:0;overflow:hidden;overscroll-behavior:none}
+#app{position:fixed;top:var(--viewport-top,0px);left:0;width:100%;height:min(100dvh,var(--viewport-height,100dvh));min-width:0;overflow:hidden}
+#app .studio.shell{height:100%;min-height:0;width:100%;grid-template-rows:minmax(0,1fr);align-items:stretch;overflow:hidden;box-sizing:border-box}
+#app .studio.liquid-workspace .main{display:flex;flex-direction:column;align-self:stretch;min-height:0;min-width:0;width:auto;height:auto;max-height:none;overflow:hidden}
+#app .studio.liquid-workspace .topbar{flex:0 0 auto;min-width:0}
+#app .studio.liquid-workspace .content{display:block;flex:1 1 0;min-height:0;height:auto;max-height:none;min-width:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable}
+#app .studio .sidebar{max-height:calc(var(--viewport-height,100dvh) - 36px)}
+#app .studio .nav{min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+#app .studio .copilot-slot{min-height:0;height:calc(var(--viewport-height,100dvh) - 36px)}
+#app .studio .copilot-messages,#app .studio .messages,#app .studio .thread-list{min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#app .studio :is(.atlas-stage,#atlas-overlay){touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* Wide globe views fit the space beneath the header instead of imposing the
+   old 440/580px minimums. The floating instruments scroll independently. */
+@media(min-width:1024px){
+ #app .studio.atlas-workspace .content{display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;min-height:0;height:auto}
+ #app .studio.atlas-workspace .content>.footnote{display:none}
+ #app .studio.atlas-workspace .content>.pagehead{margin-top:0;margin-bottom:14px}
+ #app .studio.atlas-workspace .shipment-atlas{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;gap:12px}
+ #app .studio.atlas-workspace .atlas-layout{display:block;min-height:0;height:auto;min-width:0}
+ #app .studio.atlas-workspace .atlas-toolbar{min-width:0;gap:6px 10px}
+ #app .studio.atlas-workspace .atlas-list{min-height:0}
+ #app .studio.atlas-workspace .atlas-route-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ #app .studio.atlas-workspace .atlas-detail{min-height:0;overflow:hidden}
+ #app .studio.atlas-workspace .atlas-detail-body{min-height:0;overflow:auto;overscroll-behavior:contain}
+ #app .studio.atlas-workspace .atlas-footnote{padding-block:5px}
+ #app .studio.atlas-workspace .atlas-orientation{left:24px;bottom:64px}
+ #app .studio.atlas-workspace .atlas-orientation small{display:none}
+ #app .studio.atlas-workspace .atlas-route-legend{left:24px;bottom:88px}
+}
+/* Chat behaves as a split app view: only its thread list and message log move. */
+@supports selector(:has(*)){
+ #app .studio .content:has(>.communication-hub){display:flex;flex-direction:column;overflow:hidden}
+ #app .studio .content:has(>.communication-hub)>.pagehead{flex:none}
+ #app .studio .content:has(>.communication-hub)>.footnote{display:none}
+ #app .studio .communication-hub{display:flex;flex-direction:column;min-height:0;flex:1}
+ #app .studio .communication-hub>.toolbar{flex:none}
+ #app .studio .comm-layout{flex:1;min-height:0;height:auto;overflow:hidden}
+ #app .studio .thread-list{max-height:none;overflow:auto}
+ #app .studio .conversation{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+ #app .studio .conversation-head,#app .studio .composer{flex:none}
+ #app .studio .messages{flex:1;overflow:auto;max-height:none}
+}
+@media(min-width:1440px){#app .studio .copilot-slot{position:relative;top:auto;margin-top:18px;align-self:start}}
+@media(max-width:1439px){#app .studio .copilot-slot{height:calc(var(--viewport-height,100dvh) - 24px)}}
+@media(max-width:1023px){
+ #app .studio.atlas-workspace .content{display:block;min-height:0;height:auto;overflow-y:auto}
+ #app .studio.atlas-workspace .atlas-stage{height:clamp(300px,calc(var(--viewport-height,100dvh) * .48),500px);width:100%;margin-inline:0}
+}
+@media(max-width:767px){
+ #app .studio.shell{padding-bottom:calc(88px + env(safe-area-inset-bottom));grid-template-rows:minmax(0,1fr)}
+ #app .studio.liquid-workspace .main{min-height:0;height:auto;overflow:hidden}
+ #app .studio.liquid-workspace .content{padding-bottom:24px}
+ #app .studio .sidebar{max-height:none;touch-action:manipulation}
+ #app .studio .sidebar .nav{overflow:hidden}
+ #app .studio .comm-layout{display:block}
+ #app .studio .thread-list,#app .studio .conversation{height:100%}
+ #app .studio .communication-hub[data-mobile-thread] .conversation{min-height:0;height:100%}
+ #app .studio .communication-hub .channel-toolbar{padding:10px;gap:8px}
+ #app .studio .communication-hub .channel-tabs{margin:0}
+ #app .studio .communication-hub[data-mobile-thread=open]>.channel-toolbar{display:none}
+ #app .studio .content:has(>.communication-hub[data-mobile-thread=open])>.pagehead{display:none}
+ #app .studio .communication-hub .composer{padding:12px}
+ #app .studio .communication-hub .composer textarea{min-height:60px;height:60px}
+ #app .studio .communication-hub .composer-bottom{margin-top:8px;gap:8px}
+ #app .studio .copilot-slot{height:calc(var(--viewport-height,100dvh) - 16px)}
+ #app .studio input:not([type=checkbox]),#app .studio textarea,#overlay input:not([type=checkbox]),#overlay textarea{font-size:16px}
+}
+/* Overlay height follows the keyboard as well; no document scrolling is needed. */
+#overlay .overlay-bg,#overlay .modal-wrap{top:var(--viewport-top,0px);bottom:auto;height:var(--viewport-height,100dvh);overscroll-behavior:none}
+#overlay .drawer{height:100%;max-height:100%}
+#overlay .modal{max-height:calc(var(--viewport-height,100dvh) - 24px)}
+@media print{html,body{position:static;height:auto;overflow:visible}#app{position:static;height:auto;overflow:visible}}
+@media(pointer:coarse){#app .studio input:not([type=checkbox]),#app .studio textarea,#app .studio select,#overlay input:not([type=checkbox]),#overlay textarea{font-size:16px}}
+@media(max-width:767px){
+ .workspace-keyboard-open #app .studio.shell{padding-bottom:0}
+ .workspace-keyboard-open #app .studio .sidebar{display:none}
+ .workspace-keyboard-open #app .studio .topbar{height:56px}
+ .workspace-keyboard-open #app .studio .content:has(>.communication-hub)>.pagehead{display:none}
+ .workspace-keyboard-open #app .studio .conversation-head{padding-block:8px}
+}

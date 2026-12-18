@@ -14,4 +14,3 @@
 #app .studio.with-copilot .copilot-slot{transition-delay:0s}
 @media(max-width:1439px){#app .studio .copilot-backdrop{display:block;position:fixed;inset:0;background:#00163255;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity 170ms ease-out}#app .studio.with-copilot .copilot-backdrop{opacity:1;pointer-events:auto}}
 @media(prefers-reduced-motion:reduce){#app .studio .copilot-slot .copilot-panel,#app .studio .copilot-backdrop{transition:none!important}#app .studio .copilot-slot .copilot-panel{transform:none}}
-

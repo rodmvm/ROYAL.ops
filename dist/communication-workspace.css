@@ -1,0 +1,111 @@
+/* The chat surface meets the content edge; the mobile shell owns safe-area spacing. */
+#app .studio.liquid-workspace .content:has(>.communication-hub){padding-bottom:0}
+#app .studio.liquid-workspace .communication-hub,
+#app .studio.liquid-workspace .communication-hub :is(.comm-layout,.thread-list,.conversation,.channel-toolbar,.composer){border-radius:0}
+#app .studio.liquid-workspace .communication-hub{clip-path:inset(0);box-shadow:none}
+/* Keep channel navigation compact without constraining wrapped touch layouts. */
+#app .studio .communication-hub .channel-tabs{margin-block:0}
+@media(min-width:1200px){
+ #app .studio .communication-hub .channel-toolbar{min-height:58px;padding-block:9px}
+}
+#app .studio .communication-hub .comm-layout{grid-template-columns:clamp(250px,26%,330px) minmax(0,1fr)}
+#app .studio .communication-hub .thread-list{display:flex;flex-direction:column;overflow:hidden}
+#app .studio .comm-thread-tools{flex:none;padding:12px;border-bottom:1px solid var(--line)}
+.comm-thread-search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:9px 10px;color:var(--muted)}
+.comm-thread-search .icon{width:16px;height:16px;flex:none}
+.comm-thread-search input{width:100%;min-width:0;border:0;background:transparent;color:var(--text);outline:none;font:inherit;font-size:12px}
+#app .studio .comm-threads-scroll{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain}
+#app .studio .comm-threads-scroll .thread{padding:16px;min-height:116px}
+#app .studio .comm-threads-scroll .thread[hidden],.comm-no-results[hidden]{display:none}
+#app .studio .thread strong{font-size:12px}
+#app .studio .comm-thread-shipment{font-size:10px;color:var(--text);opacity:.8;line-height:1.6}
+#app .studio .comm-thread-preview{font-size:11px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px}
+.comm-no-results{padding:20px;font-size:12px;color:var(--muted)}
+.channel-count{font-size:9px;min-width:18px;padding:2px 4px;border-radius:5px;background:#0016320c;font-variant-numeric:tabular-nums}
+.dark .channel-count{background:#ffffff12}
+#app .studio .communication-hub .conversation-head{padding:14px 18px;display:flex;align-items:center;gap:12px}
+.comm-contact{min-width:0;flex:1}
+.comm-contact h3{margin:0;font-size:14px}
+.comm-contact p{font-size:11px;overflow-wrap:anywhere}
+.comm-head-actions{display:flex;gap:6px;flex:none}
+.comm-icon-btn,.comm-list-toggle{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--channel-edge,var(--line));background:var(--panel);border-radius:10px;color:var(--channel-ink,var(--blue));flex:none}
+.comm-icon-btn .icon,.comm-list-toggle .icon{width:17px;height:17px}
+.comm-shipment-context{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;padding:11px 20px;width:100%;text-align:left;background:color-mix(in srgb,var(--channel-surface) 78%,var(--solid));border-bottom:1px solid var(--channel-edge);color:var(--text);flex:none}
+.comm-shipment-context>span:first-child{display:flex;align-items:center;flex-wrap:wrap;min-width:0;gap:8px;font-size:12px}
+.comm-shipment-context>span:first-child>span{font-size:11px;color:var(--muted)}
+.comm-shipment-context .icon{width:14px;height:14px;flex:none;color:var(--channel-accent)}
+.comm-shipment-context small{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--muted)}
+.comm-shipment-context .comm-context-open{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:10px;color:var(--channel-ink)}
+#app .studio .communication-hub .messages{padding:22px;scroll-padding-block:20px}
+#app .studio .communication-hub .bubble{font-size:13px;line-height:1.65;max-width:760px;white-space:pre-wrap;overflow-wrap:anywhere}
+#app .studio .communication-hub .message{max-width:88%}
+#app .studio .communication-hub .message.out{margin-left:auto}
+#app .studio .communication-hub .composer{padding:12px 18px}
+#app .studio .communication-hub .composer textarea{height:58px;min-height:52px;max-height:120px;resize:vertical;font-size:14px}
+#app .studio .communication-hub .composer-bottom{margin-top:8px}
+#app .studio .communication-hub .composer-bottom small{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:10px}
+.composer-bottom small .icon{width:12px;height:12px}
+/* Focus is a layout preference, not browser fullscreen; it works on iPad too. */
+#app .studio.comm-expanded .main>.topbar{display:none}
+#app .studio.comm-expanded .content{padding-top:16px}
+#app .studio.comm-expanded .content>.pagehead{margin:0 0 12px;align-items:center}
+#app .studio.comm-expanded .pagehead h1{font-size:18px}
+#app .studio.comm-expanded .pagehead p{display:none}
+#app .studio.comm-expanded .copilot-slot{display:none}
+@media(min-width:768px){
+ #app .studio.shell.comm-expanded,#app .studio.shell.comm-expanded.rail-expanded,#app .studio.shell.comm-expanded.with-copilot,#app .studio.shell.comm-expanded.rail-expanded.with-copilot{grid-template-columns:82px minmax(0,1fr) 0}
+ #app .studio.comm-expanded .sidebar{width:64px;padding-inline:8px}
+ #app .studio.comm-expanded .sidebar .rail-brand{width:34px;height:41px;margin:7px auto 22px}
+ #app .studio.comm-expanded .rail-brand .official-mark{display:block}
+ #app .studio.comm-expanded .rail-brand .official-wordmark{display:none}
+ #app .studio.comm-expanded .sidebar .nav button{justify-content:center;padding:12px;min-height:44px;gap:0}
+ #app .studio.comm-expanded .sidebar .nav button>span:not(.ai-orb),#app .studio.comm-expanded .rail-toggle>span,#app .studio.comm-expanded .rail-settings>span,#app .studio.comm-expanded .rail-profile>span:last-child{display:none!important}
+ #app .studio.comm-expanded .sidebar .rail-profile{justify-content:center;padding-inline:0}
+ #app .studio .communication-hub[data-list-hidden=true] .comm-layout{grid-template-columns:minmax(0,1fr)}
+ #app .studio .communication-hub[data-list-hidden=true] .thread-list{display:none}
+}
+/* One-page composer keeps context visible while recipient and message are edited. */
+#overlay .comm-compose-modal{width:min(640px,100%);display:flex;flex-direction:column}
+#comm-new-form{display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden}
+#comm-new-form .modalbody{overflow:auto;min-height:0;padding:20px 24px;overscroll-behavior:contain}
+#comm-new-form .modalfoot{flex:none}
+.comm-compose-field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px;font-size:12px;font-weight:600}
+.comm-compose-field[hidden]{display:none}
+.comm-compose-field input,.comm-compose-field textarea{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:12px;font:400 14px/1.5 'DM Sans',sans-serif;width:100%;min-width:0}
+.comm-compose-field select{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:12px;font:400 14px/1.5 'DM Sans',sans-serif;width:100%;min-width:0;min-height:44px}
+.comm-compose-field textarea{resize:vertical;min-height:100px;max-height:240px}
+.comm-compose-context{position:sticky;top:-20px;z-index:2;display:flex;align-items:center;gap:7px 12px;flex-wrap:wrap;background:var(--bluebg);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:-4px 0 18px;font-size:12px;box-shadow:0 3px 10px #00163209}
+.comm-compose-context small{width:100%;font-size:11px;color:var(--muted)}
+.comm-compose-channels{display:flex;gap:8px;padding:0;border:0;margin:0 0 18px}
+.comm-compose-channels legend{margin-bottom:8px;font-size:12px;font-weight:600}
+.comm-compose-channels button{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;border:1px solid var(--line);border-radius:12px;padding:11px 8px;color:var(--muted);font-size:12px;min-height:44px}
+.comm-compose-channels button .icon{width:17px;height:17px}
+.comm-compose-channels button.active{background:var(--bluebg);border-color:var(--blue);color:var(--blue);font-weight:650}
+.comm-compose-channels button.active[data-channel-tone=whatsapp]{background:#147d4a1c;border-color:#38a96b;color:#239354}
+.comm-compose-channels button.active[data-channel-tone=sms]{background:#7954ad1c;border-color:#9c76d4;color:#a880da}
+.comm-compose-note{display:flex;align-items:flex-start;gap:8px;color:var(--muted);font-size:11px;line-height:1.6;margin:0}
+.comm-compose-note .icon{width:15px;height:15px;flex:none;margin-top:2px}
+@media(max-width:767px){
+ #app .studio .communication-hub[data-mobile-thread=list] .conversation{display:none}
+ #app .studio .communication-hub[data-mobile-thread=open] .thread-list{display:none}
+ #app .studio .comm-list-toggle{display:none}
+ #app .studio .communication-hub .conversation-head{flex-wrap:wrap;padding:10px 12px;gap:6px 10px}
+ #app .studio .communication-hub .conversation-back{flex:0 0 100%;min-height:36px;margin:0}
+ #app .studio .comm-icon-btn{width:40px;height:40px}
+ #app .studio .comm-shipment-context{padding:10px 12px;gap:5px 10px}
+ #app .studio .comm-context-open{display:none}
+ #app .studio .communication-hub .messages{padding:14px}
+ #app .studio .communication-hub .bubble{font-size:14px}
+ #app .studio .communication-hub .message{max-width:96%}
+ #app .studio .communication-hub .composer{padding:10px 12px}
+ #app .studio .communication-hub .composer-bottom{display:flex;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:nowrap}
+ #app .studio .communication-hub .composer-bottom .btn{width:auto;min-width:126px;padding:10px}
+ #app .studio .communication-hub .composer-bottom small span{font-size:9px}
+ #app .studio .content:has(>.communication-hub)>.pagehead .actions{width:100%;display:grid;grid-template-columns:1fr;gap:8px}
+ #app .studio.shell.comm-expanded,#app .studio.shell.comm-expanded.rail-expanded,#app .studio.shell.comm-expanded.with-copilot,#app .studio.shell.comm-expanded.rail-expanded.with-copilot{grid-template-columns:minmax(0,1fr)}
+ #overlay .comm-compose-modal{height:calc(var(--viewport-height,100dvh) - 16px);max-height:calc(var(--viewport-height,100dvh) - 16px)}
+ #comm-new-form .modalbody{padding:16px}
+ .comm-compose-context{top:-16px}
+ .comm-compose-field input,.comm-compose-field textarea{font-size:16px}
+ #comm-new-form .modalfoot .primary{flex:1;min-height:48px}
+}

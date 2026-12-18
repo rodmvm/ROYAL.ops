@@ -12,4 +12,3 @@ html:has(body.dark),body.dark{--royal-scroll-thumb:rgba(149,206,239,.48);--royal
 /* Navigation uses its own compact rail and should remain free of a second visual stripe. */
 #app .studio .nav{scrollbar-width:none}
 #app .studio .nav::-webkit-scrollbar{display:none}
-

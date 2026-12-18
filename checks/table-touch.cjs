@@ -1,0 +1,13 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const handlers={},options={},surface={contains:target=>target===cell},cell={closest:()=>surface};
+vm.runInNewContext(fs.readFileSync('dist/table-touch.js','utf8'),{document:{addEventListener(type,fn,opt){handlers[type]=fn;options[type]=opt}},Date,Math});
+const pointer=(type,x,y)=>handlers[type]({target:cell,pointerType:'touch',pointerId:1,clientX:x,clientY:y});
+let blocked=0;const click=(detail=1)=>handlers.click({target:cell,detail,preventDefault(){blocked++},stopImmediatePropagation(){}});
+pointer('pointerdown',50,50);pointer('pointerup',52,52);click();assert.equal(blocked,0,'A normal tap stays usable');
+pointer('pointerdown',50,50);pointer('pointermove',50,120);pointer('pointercancel',50,120);click();assert.equal(blocked,1,'Native scroll cancellation must not open the row');
+pointer('pointerdown',50,50);pointer('pointerup',130,50);click();assert.equal(blocked,2,'A horizontal swipe must not activate controls');
+pointer('pointerdown',50,50);pointer('pointerup',130,50);click(0);assert.equal(blocked,2,'Keyboard activation is preserved');
+handlers.pointerdown({target:cell,pointerType:'mouse',pointerId:2,clientX:1,clientY:1});click();assert.equal(blocked,2,'Mouse clicks remain native');
+assert(options.pointermove.passive&&options.pointerdown.passive,'Gesture observers cannot block scrolling');
+const css=fs.readFileSync('dist/operations-workspace.css','utf8');assert(css.includes('overscroll-behavior-y:auto;touch-action:pan-x pan-y pinch-zoom'));
+console.log('Table touch checks passed: taps, vertical and horizontal swipes, pointer cancellation, keyboard/mouse activation and passive listeners.');
