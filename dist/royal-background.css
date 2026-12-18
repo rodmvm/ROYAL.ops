@@ -1,9 +1,10 @@
 /* One viewport-bound image. No fixed background attachment or ancestor blur:
-   Safari can composite it without creating oversized scrolling layers. */
+   the light frame owns a bounded, non-interactive glass backing. */
 html{background:#061725}
 body,body.dark{background-color:#061725;background-image:linear-gradient(#edf5fcb8,#edf5fcb8),url('assets/royal-container-background.png');background-size:cover;background-position:center center;background-repeat:no-repeat;background-attachment:scroll}
 body.dark{background-image:linear-gradient(#04132540,#04132570),url('assets/royal-container-background.png')}
-#app .liquid-workspace{--liquid-frame:#f4f9ff9c}
+/* Neutral, colorless glass: 35% less opacity than the previous 156/255 fill. */
+#app .liquid-workspace{--liquid-frame:rgba(255,255,255,.398)}
 .dark #app .liquid-workspace{--liquid-frame:#06182785}
 #app .liquid-workspace .main{background:var(--liquid-frame)}
 #app .liquid-workspace .main:before{content:none}
@@ -12,3 +13,18 @@ body.dark{background-image:linear-gradient(#04132540,#04132570),url('assets/roya
 @media(max-width:1199px){body,body.dark{background-position:62% center}}
 @media(max-width:767px){body,body.dark{background-position:72% center}#app .liquid-workspace .main{background:var(--liquid-frame)}}
 @media(prefers-contrast:more){#app .liquid-workspace{--liquid-frame:#f4f9ffed}.dark #app .liquid-workspace{--liquid-frame:#061827ed}}
+
+/* Blur only the frame backing, never the scrolling content or its controls.
+   Dark mode retains its original frame. */
+@supports ((backdrop-filter:blur(4px)) or (-webkit-backdrop-filter:blur(4px))){
+ body:not(.dark) #app .liquid-workspace .main{background:transparent}
+ body:not(.dark) #app .liquid-workspace .main::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  border-radius:inherit;background:var(--liquid-frame);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+ }
+}
+@media(prefers-reduced-transparency:reduce){
+ body:not(.dark) #app .liquid-workspace .main{background:var(--bg)}
+ body:not(.dark) #app .liquid-workspace .main::before{content:none}
+}
